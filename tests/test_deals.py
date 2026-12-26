@@ -38,6 +38,13 @@ class DealsTest(unittest.TestCase):
         self.run_cmd("log", "A", "hi", "--sent")
         self.assertIn("daily limit", self.run_cmd("check", "B"))
 
+    def test_contact_added_and_stop_honoured(self):
+        self.add("A"); self.add("B")
+        self.run_cmd("stop", "A")
+        self.run_cmd("contact", "A", "--contact", "a@x.com", "--source", "u")
+        self.run_cmd("contact", "B", "--contact", "a@x.com", "--source", "u")
+        self.assertIn("BLOCKED", self.run_cmd("check", "B"))
+
     def test_forecast(self):
         self.add("A", "India", "--value", "100")
         self.run_cmd("log", "A", "quoted", "--stage", "proposal")

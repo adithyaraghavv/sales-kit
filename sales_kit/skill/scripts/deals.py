@@ -62,6 +62,8 @@ def main(argv=None):
     a.add_argument("--source", required=True); a.add_argument("--contact", action="append", default=[])
     a.add_argument("--value", type=float, default=0); a.add_argument("--consent", action="store_true")
     s.add_parser("check").add_argument("name")
+    c = s.add_parser("contact"); c.add_argument("name")
+    c.add_argument("--contact", required=True); c.add_argument("--source", required=True)
     g = s.add_parser("log"); g.add_argument("name"); g.add_argument("note")
     g.add_argument("--stage", choices=STAGES); g.add_argument("--sent", action="store_true")
     s.add_parser("stop").add_argument("name")
@@ -83,6 +85,14 @@ def main(argv=None):
     elif args.cmd == "check":
         why = check(find(leads, args.name), leads, stop, today)
         print("BLOCKED: " + why if why else "OK")
+    elif args.cmd == "contact":
+        lead = find(leads, args.name)
+        if key(args.contact) not in [key(c) for c in lead["contacts"]]:
+            lead["contacts"].append(args.contact)
+        lead["history"].append({"date": today.isoformat(), "note": f"{args.contact} from {args.source}"})
+        if blocked(lead, stop):
+            stop.add(key(args.contact)); save("do_not_contact.json", sorted(stop))
+        save("leads.json", leads); print("Saved")
     elif args.cmd == "log":
         lead = find(leads, args.name)
         if args.sent:

@@ -1,6 +1,6 @@
 ---
 name: sales-kit
-description: Run Adi's sales kit for any project - find leads, research, draft outreach, follow up, track deals, proposals, contracts and forecasts. Use when the user types /sales-kit or asks for help selling one of their products.
+description: Run Adi's sales kit for any project - find leads, find contact details, research, draft outreach, follow up, track deals, proposals, contracts and forecasts. Use when the user types /sales-kit or asks for help selling one of their products.
 ---
 # sales-kit
 
@@ -8,6 +8,7 @@ Pick the job that matches the request, read only that file, and follow it. If th
 
 | Job | When | File |
 |---|---|---|
+| contact-finder | Find a business's public email and phone from its Maps listing or website. | `steps/contact-finder.md` |
 | contract-writer | Draft a simple services agreement from agreed terms. | `steps/contract-writer.md` |
 | follow-up | Draft follow-ups for leads who have not replied. | `steps/follow-up.md` |
 | forecaster | Estimate revenue from open deals. | `steps/forecaster.md` |
