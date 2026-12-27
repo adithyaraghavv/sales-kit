@@ -162,12 +162,13 @@ Run it from your project's folder. Claude copies `templates/project.json` to `sa
 
 | Field | Meaning |
 |---|---|
-| product | What you sell |
+| product, what_it_does | What you sell and what it does |
 | buyer | Who buys it |
-| area | Where to look |
-| offer | What you offer them |
-| sender_name, business, postal_address | Who the message is from |
-| currency, prices | Used in proposals |
+| pain | The problem it solves for them |
+| proof | Evidence you can honestly quote |
+| price_options | Used in proposals |
+| sender | Your name, business, email and postal address |
+| areas | Where to look |
 | daily_new_contacts | Most new first messages a day (default 10) |
 
 Then:
